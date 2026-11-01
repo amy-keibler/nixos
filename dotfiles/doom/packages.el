@@ -49,4 +49,4 @@
 ;; ...Or *all* packages (NOT RECOMMENDED; will likely break things)
                                         ;(unpin! t)
 
-(package! typst-ts-mode :recipe (:host nil :repo "https://codeberg.org/meow_king/typst-ts-mode"))
+;; (package! typst-ts-mode :recipe (:host nil :repo "https://codeberg.org/meow_king/typst-ts-mode"))
