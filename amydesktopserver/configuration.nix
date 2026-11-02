@@ -14,6 +14,7 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ../common/desktop.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -95,33 +96,21 @@
   users.groups.media = { };
 
   environment.systemPackages = with pkgs; [
-    # audacity
-    calibre
-    discord
     dust
-    emacs
     feh
     ffmpeg
-    firefox
-    gimp
     git
     git-lfs
     htop
-    inkscape
     ispell
     just
     kickstart
     ncdu
-    obsidian
     pydf
     ripgrep
     shutter
-    signal-desktop
-    slack
     vim
-    vlc
     wget
-    zoom-us
   ];
 
   fonts.packages = with pkgs; [
