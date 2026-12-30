@@ -9,7 +9,7 @@ rec {
   home.homeDirectory = "/home/amy";
 
   home.packages = with pkgs; [
-    
+
   ];
 
   programs.bash = {
@@ -19,7 +19,10 @@ rec {
 
     historySize = 1000;
     historyFileSize = 2000;
-    historyControl = [ "ignoredups" "ignorespace" ];
+    historyControl = [
+      "ignoredups"
+      "ignorespace"
+    ];
 
     sessionVariables = {
       PATH = "$PATH:${home.homeDirectory}/.config/emacs/bin";

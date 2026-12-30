@@ -9,6 +9,7 @@
     gimp
     inkscape
     obsidian
+    shutter
     signal-desktop
     vlc
     zoom-us

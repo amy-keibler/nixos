@@ -13,10 +13,10 @@
     settings.auto-optimise-store = true;
   };
 
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-    ];
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+  ];
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
@@ -90,10 +90,13 @@
   users.users.amy = {
     isNormalUser = true;
     description = "Amy";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
     packages = with pkgs; [
       kdePackages.kate
-    #  thunderbird
+      #  thunderbird
     ];
   };
 
@@ -123,8 +126,8 @@
 
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;
-  
-  programs.ssh.startAgent = true;  
+
+  programs.ssh.startAgent = true;
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];

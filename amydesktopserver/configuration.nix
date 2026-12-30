@@ -1,4 +1,9 @@
-{ config, pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 {
   nix = {
@@ -11,17 +16,21 @@
 
   nixpkgs.config.allowUnfree = true;
 
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-      ../common/desktop.nix
-    ];
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+    ../common/desktop.nix
+    ../common/sysadmin.nix
+  ];
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.supportedFilesystems = [ "ntfs" ];
   boot.loader.systemd-boot.configurationLimit = 10;
+
+  # Enable MDADM RAID
+  boot.swraid.enable = true; # This is the default in the state versions up to 23.11, but setting it explicitly for future-proofing
 
   networking.hostName = "amy_desktop_server"; # Define your hostname.
 
@@ -50,7 +59,7 @@
       xmonad = {
         enable = true;
         enableContribAndExtras = true;
-        extraPackages = haskellPackages : [
+        extraPackages = haskellPackages: [
           haskellPackages.xmonad-contrib
           haskellPackages.xmonad-extras
           haskellPackages.xmonad
@@ -87,29 +96,24 @@
 
   users.users.amy = {
     isNormalUser = true;
-    extraGroups = [ "networkmanager" "wheel" ];
-    openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO/PY5G1vwrxu4agNvVaDixP6KlOGACxyaKwHjoZUfys jane@jane_laptop"
+    extraGroups = [
+      "networkmanager"
+      "wheel"
     ];
+    openssh.authorizedKeys.keys = [ ]; # TODO: set up new keys
   };
 
   users.groups.media = { };
 
   environment.systemPackages = with pkgs; [
-    dust
-    feh
     ffmpeg
     git
     git-lfs
-    htop
     ispell
     just
     kickstart
-    ncdu
-    pydf
+    nixfmt
     ripgrep
-    shutter
-    vim
     wget
   ];
 
@@ -125,7 +129,7 @@
   programs.gnupg.agent = {
     enable = true;
     enableSSHSupport = true;
-    
+
     # Required for having multiple DEs installed
     pinentryPackage = lib.mkForce pkgs.pinentry-qt;
   };
@@ -149,11 +153,13 @@
     enable = true;
     nssmdns4 = true;
 
-    publish = {
-      enable = true;
-      addresses = true;
-      domain = true;
-      workstation = true;
+    settings = {
+      publish = {
+        publish-domain = true;
+        publish-workstation = true;
+        publish-addresses = true;
+        disable-publishing = false;
+      };
     };
 
   };

@@ -88,3 +88,7 @@
 ;; (message "Loaded typst-ts-mode")
 ;;   :custom
 ;;   (typst-ts-mode-grammar-location (get-env "TYPST_TREE_SITTER_LIB"))
+
+;; HLS provided by Haskell.nix instead of GHC-up's wrapper
+(after! lsp-haskell
+  (setq lsp-haskell-server-path "haskell-language-server"))
